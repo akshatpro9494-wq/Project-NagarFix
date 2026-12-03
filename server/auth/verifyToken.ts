@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getApp, getApps, initializeApp } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
 import type { NextFunction, Request, Response } from 'express';
 
 export interface FirebasePublicConfigInfo {
@@ -48,13 +47,14 @@ export function getFirebaseConfigInfo(): FirebasePublicConfigInfo {
   };
 }
 
-function getTokenVerifierAuth() {
+async function getTokenVerifierAuth() {
   const info = getFirebaseConfigInfo();
   if (!info.configured || !info.projectId) {
     return null;
   }
   // Initialize Admin SDK strictly with projectId for ID token verification (no IAM required).
   const app = getApps().length ? getApp() : initializeApp({ projectId: info.projectId });
+  const { getAuth } = await import('firebase-admin/auth');
   return getAuth(app);
 }
 
@@ -71,10 +71,9 @@ export async function verifyBearerToken(authHeader?: string): Promise<VerifiedCa
   const token = authHeader.slice('Bearer '.length).trim();
   if (!token) return null;
 
-  const auth = getTokenVerifierAuth();
-  if (!auth) return null;
-
   try {
+    const auth = await getTokenVerifierAuth();
+    if (!auth) return null;
     const decoded = await auth.verifyIdToken(token);
     return {
       uid: decoded.uid,

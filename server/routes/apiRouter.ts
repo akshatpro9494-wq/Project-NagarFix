@@ -1,15 +1,15 @@
 import crypto from 'node:crypto';
 import express, { type Request, type Response } from 'express';
-import { CIVIC_CATEGORIES } from '../../src/lib/categories';
-import { prepareManualOfficialReport } from '../../src/lib/govIntegration';
-import { JABALPUR_DEPARTMENTS, JABALPUR_LOCALITIES } from '../../src/lib/jabalpur';
-import { assessUrgencySuggestion, suggestDepartmentRouting } from '../../src/lib/routing';
-import { AiAssistInputSchema, CreateComplaintInputSchema } from '../../src/schemas/complaint';
-import type { Complaint } from '../../src/types/civic';
-import { getFirebaseConfigInfo, verifyBearerToken } from '../auth/verifyToken';
-import { dispatchToExternalChannel, getExternalAdapterStatus } from '../integrations/govAdapter';
-import { createRateLimiter, securityHeadersMiddleware } from '../security/rateLimiter';
-import { generateCivicAssist, isGeminiConfigured } from '../services/geminiAssist';
+import { CIVIC_CATEGORIES } from '../../src/lib/categories.js';
+import { prepareManualOfficialReport } from '../../src/lib/govIntegration.js';
+import { JABALPUR_DEPARTMENTS, JABALPUR_LOCALITIES } from '../../src/lib/jabalpur.js';
+import { assessUrgencySuggestion, suggestDepartmentRouting } from '../../src/lib/routing.js';
+import { AiAssistInputSchema, CreateComplaintInputSchema } from '../../src/schemas/complaint.js';
+import type { Complaint } from '../../src/types/civic.js';
+import { getFirebaseConfigInfo, verifyBearerToken } from '../auth/verifyToken.js';
+import { dispatchToExternalChannel, getExternalAdapterStatus } from '../integrations/govAdapter.js';
+import { createRateLimiter, securityHeadersMiddleware } from '../security/rateLimiter.js';
+import { generateCivicAssist, isGeminiConfigured } from '../services/geminiAssist.js';
 
 export function createApiRouter() {
   const router = express.Router();

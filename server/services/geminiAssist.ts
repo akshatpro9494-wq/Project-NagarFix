@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type } from '@google/genai';
-import { CIVIC_CATEGORIES } from '../../src/lib/categories';
+import { CIVIC_CATEGORIES } from '../../src/lib/categories.js';
 
 export interface AiAssistSuggestion {
   suggestedCategorySlug: string;

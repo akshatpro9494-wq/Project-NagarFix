@@ -1,6 +1,6 @@
-import type { RoutingRule, UrgencyLevel } from '../types/civic';
-import { getCategoryBySlug } from './categories';
-import { DEFAULT_ROUTING_RULES, JABALPUR_LOCALITIES, getDepartmentById } from './jabalpur';
+import type { RoutingRule, UrgencyLevel } from '../types/civic.js';
+import { getCategoryBySlug } from './categories.js';
+import { DEFAULT_ROUTING_RULES, JABALPUR_LOCALITIES, getDepartmentById } from './jabalpur.js';
 
 export interface RoutingDecision {
   suggestedDepartmentId: string;

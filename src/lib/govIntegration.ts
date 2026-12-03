@@ -1,6 +1,6 @@
-import type { Complaint, GovIntegrationDossier } from '../types/civic';
-import { getCategoryBySlug } from './categories';
-import { getDepartmentById } from './jabalpur';
+import type { Complaint, GovIntegrationDossier } from '../types/civic.js';
+import { getCategoryBySlug } from './categories.js';
+import { getDepartmentById } from './jabalpur.js';
 
 export function prepareManualOfficialReport(
   complaint: Complaint,
