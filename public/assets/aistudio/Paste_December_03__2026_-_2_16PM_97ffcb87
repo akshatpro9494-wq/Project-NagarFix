@@ -1,0 +1,1842 @@
+# NAGARFIX v1.0
+## Master Implementation Specification — Complete Full-Stack Civic Infrastructure Platform
+
+## 1. Mission
+
+Act as a multidisciplinary senior engineering team consisting of software architects, frontend engineers, backend engineers, database engineers, security engineers, UI/UX designers and quality assurance engineers.
+
+Build a complete, genuinely functional civic infrastructure management platform named **NagarFix**.
+
+Initial operational region: Jabalpur, Madhya Pradesh, India.
+
+Brand slogan:
+
+**Your City. Your Voice. Your Future.**
+
+NagarFix enables citizens to report infrastructure problems, identify responsible public-service authorities, track complaint progress and obtain transparent evidence of resolution.
+
+The application should represent the beginning of a modern digital India.
+
+This is not a static landing page, superficial prototype, frontend-only application or collection of disconnected dashboards.
+
+Implement the entire integrated product.
+
+There are no artificial source-code length restrictions. Do not sacrifice functionality, architecture, security, maintainability or quality to reduce code length.
+
+## 2. Development instructions
+
+Read the attached `NAGARFIX_BLUEPRINT.md` generated during the Antigravity architecture phase.
+
+Use it as an architectural reference.
+
+This master implementation specification is self-contained and takes precedence where requirements conflict.
+
+If the blueprint attachment is unavailable, continue using this specification rather than stopping.
+
+The workspace may initially be empty. Scaffold the entire application from scratch where necessary.
+
+Internally divide development into logical phases, but do not request approval after each phase.
+
+Proceed through:
+
+1. Application architecture.
+2. Design system.
+3. Database and authentication.
+4. Citizen experience.
+5. Complaint management.
+6. Government routing architecture.
+7. Officer portal.
+8. District administration portal.
+9. Additional functionality.
+10. Security hardening.
+11. Testing.
+12. Production build and deployment preparation.
+
+Maintain `docs/PROGRESS.md` with completed, incomplete, blocked and verified requirements.
+
+If development is interrupted, resume from the existing implementation.
+
+Do not unnecessarily regenerate working files.
+
+Do not declare completion merely because the preview loads.
+
+## 3. Product principles
+
+NagarFix must provide:
+
+- Extremely simple citizen reporting.
+- Clear departmental accountability.
+- Accurate complaint tracking.
+- Transparent resolution evidence.
+- Strong privacy protection.
+- Reliable persistent storage.
+- Excellent accessibility.
+- Mobile-first responsiveness.
+- Smooth interaction.
+- Honest communication about government integration.
+
+NagarFix is an independent civic technology platform unless formal government authorization is obtained.
+
+Do not imply government endorsement, official affiliation or authority that has not been granted.
+
+Do not use unauthorized government emblems or departmental seals.
+
+Clearly distinguish internal NagarFix reporting from official government complaint submission.
+
+## 4. Technology stack
+
+Preferred stack:
+
+- React.
+- TypeScript in strict mode.
+- Vite.
+- Tailwind CSS.
+- React Router.
+- Lucide React.
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Admin SDK.
+- Zod.
+- Lightweight CSS animations.
+- Motion where appropriate.
+- MapLibre GL JS or an appropriate lightweight mapping library.
+- IndexedDB.
+- Service workers.
+- Vitest or Node.js test runner.
+- Playwright.
+- GitHub Actions.
+- Vercel-compatible serverless APIs.
+
+Use compatible, stable dependency versions.
+
+Use one authoritative dependency lockfile.
+
+Use a Vercel-supported Node.js LTS runtime compatible with the selected dependencies.
+
+If Google AI Studio requires a different technical architecture, adapt responsibly while preserving all functional requirements and independent deployment compatibility.
+
+Avoid unnecessary dependencies and excessive abstraction.
+
+Do not introduce mandatory paid services.
+
+Gemini integration must remain optional.
+
+## 5. Vercel-first architecture
+
+Vercel compatibility is a foundational requirement, not a final-stage conversion.
+
+The application must be exportable to GitHub and independently deployable outside Google AI Studio.
+
+For a React/Vite architecture:
+
+- Build the client application into `dist/`.
+- Implement backend functionality through Vercel-compatible serverless API handlers.
+- Share backend business logic between AI Studio development and Vercel deployment.
+- Use relative API URLs.
+- Configure SPA fallback routing correctly.
+- Ensure API routes are never intercepted by frontend rewrites.
+- Ensure direct navigation to nested routes works.
+- Preserve correct static asset handling.
+- Verify Node.js runtime and ESM import compatibility.
+- Include all required server dependencies.
+
+If using an SSR architecture, verify actual SSR dependency bundling and runtime compatibility.
+
+Do not rely on:
+
+- Persistent local server files.
+- Process-local JavaScript Maps for production storage.
+- Temporary server memory for authentication records.
+- Hardcoded localhost endpoints.
+- AI Studio-specific filesystem paths.
+- An active AI Studio browser session.
+- Permanently running background Express listeners inside Vercel functions.
+
+The finished production build must operate independently.
+
+A successful frontend build alone does not establish deployment compatibility.
+
+## 6. User roles
+
+Implement three primary portals.
+
+### Citizen portal
+
+Citizens can:
+
+- Browse the public website.
+- Explore civic issues.
+- View public accountability statistics.
+- Create an account.
+- Sign in securely.
+- Report infrastructure problems.
+- Attach optional photographs.
+- Specify issue locations.
+- View their own complaints.
+- Track complaint status.
+- Respond to clarification requests.
+- Receive notifications.
+- Confirm completed repairs.
+- Request complaint reopening.
+- Manage profile and privacy settings.
+
+### Officer portal
+
+Authorized officers can:
+
+- View complaints within their assigned jurisdiction.
+- Review incoming reports.
+- Verify issue classification.
+- Verify departmental responsibility.
+- Assign work.
+- Request additional information.
+- Update investigation progress.
+- Record expected completion dates.
+- Update repair progress.
+- Upload resolution evidence.
+- Record delays.
+- Request reassignment.
+- View department-specific analytics.
+
+### District administration portal
+
+Authorized district administrators can:
+
+- Monitor all departments within their assigned district.
+- View district-wide complaints.
+- Manage authorized officers.
+- Configure jurisdiction rules.
+- Configure departmental routing.
+- Review escalations.
+- Reassign complaints.
+- Review resolution quality.
+- Moderate public content.
+- Inspect audit records.
+- Monitor infrastructure deterioration patterns.
+- Review anonymized statistics.
+- Configure approved service targets.
+
+Implement a restricted platform-administrator capability where necessary.
+
+Never allow ordinary users to grant themselves staff privileges.
+
+## 7. Dedicated civic issue categories
+
+Create dedicated tabs, category pages and reporting workflows for:
+
+1. Roads and potholes.
+2. Water supply.
+3. Air pollution.
+4. Garbage and solid waste.
+5. Infrastructure degradation.
+6. Streetlights.
+7. Drainage and sewage.
+8. Public electrical infrastructure.
+9. Traffic signals and road infrastructure.
+10. Footpaths and accessibility.
+11. Parks and public spaces.
+12. Public transport facilities.
+13. Illegal dumping.
+14. Noise pollution.
+15. Public sanitation.
+16. Other civic issues.
+
+Each category should contain:
+
+- Recognizable icon.
+- Category name.
+- Concise explanation.
+- Relevant subcategories.
+- Reporting suggestions.
+- Applicable routing configuration.
+- Optional urgency-related questions.
+
+Maintain a centralized category registry.
+
+Allow future categories to be added without rewriting the application.
+
+## 8. Complaint reporting workflow
+
+Make reporting exceptionally convenient.
+
+Required information:
+
+- Category.
+- Subject.
+- Description.
+- Issue location.
+
+Optional information:
+
+- Photograph.
+- Issue-specific details.
+- Immediate hazard indication.
+
+Implement a guided reporting process.
+
+### Stage 1 — Select category
+
+Allow users to choose from dedicated category tabs or the main reporting interface.
+
+Provide examples of suitable reports.
+
+### Stage 2 — Describe issue
+
+Provide subject and description fields.
+
+Use sensible character limits.
+
+Provide understandable validation messages.
+
+Avoid unnecessary compulsory fields.
+
+### Stage 3 — Add photograph
+
+Support optional image capture or selection.
+
+Provide image preview, removal and replacement.
+
+Do not require a photograph to submit a complaint.
+
+### Stage 4 — Select location
+
+Support:
+
+- Manual location entry.
+- Current GPS location.
+- Interactive map pin selection.
+
+### Stage 5 — Review
+
+Display the complaint information and suggested responsible authority.
+
+Explain whether the complaint will remain within NagarFix, be prepared for external submission or be transmitted through a configured authorized integration.
+
+### Stage 6 — Submit
+
+Persist the complaint through a secure authenticated backend operation.
+
+Generate an opaque complaint reference.
+
+Display success only after durable persistence has been confirmed.
+
+Prevent accidental duplicate submissions through idempotency.
+
+Preserve entered information if submission fails.
+
+## 9. Location system
+
+Implement three fully functional location-selection methods.
+
+### Manual location
+
+Allow:
+
+- City.
+- Locality.
+- Ward, where known.
+- Road or street.
+- Nearby landmark.
+- Additional location instructions.
+
+Do not require the citizen's residential address.
+
+### Current location
+
+Request browser geolocation permission only after an explicit user action.
+
+Handle:
+
+- Loading.
+- Permission denial.
+- Unsupported geolocation.
+- Unavailable coordinates.
+- Timeout.
+- Approximate location accuracy.
+
+Allow users to review and adjust the selected location.
+
+Do not continuously track citizens.
+
+### Interactive map
+
+Implement:
+
+- Pan.
+- Zoom.
+- Adjustable pin.
+- Location confirmation.
+- Touch interaction.
+- Accessible alternative controls.
+- Optional reverse geocoding.
+
+Use an appropriate OpenStreetMap-based data and tile-provider configuration.
+
+Respect attribution, caching and rate-limit requirements.
+
+Provide manual reporting when mapping services are unavailable.
+
+Lazy-load the map library.
+
+Precise issue coordinates must remain private unless appropriately authorized for public disclosure. Public issue maps should use generalized positions or aggregated areas.
+
+## 10. Optional image attachments
+
+Implement secure image handling.
+
+Support:
+
+- Mobile camera capture.
+- Image selection.
+- Preview.
+- Removal.
+- Replacement.
+- Client-side compression.
+- Optional manual redaction.
+
+Validate file signatures, dimensions, type and size.
+
+Remove unnecessary EXIF and embedded location metadata.
+
+Encourage redaction of faces, vehicle registration numbers and personal information.
+
+Use authorized private object storage.
+
+Do not store large image binaries directly in Firestore documents.
+
+Do not make private attachments publicly accessible.
+
+Implement authorized retrieval and deletion.
+
+If object storage requires missing credentials or a paid plan, provide an honest disabled state and preserve fully functional text-only reporting.
+
+Do not activate paid storage automatically.
+
+## 11. Departmental routing
+
+Build a configurable jurisdiction-aware routing engine.
+
+Routing inputs:
+
+- Category.
+- Subcategory.
+- District.
+- Municipal jurisdiction.
+- Ward.
+- Infrastructure ownership where known.
+- Urgency.
+- Existing departmental assignments.
+
+Potential authorities include:
+
+- Municipal road departments.
+- Public Works Department.
+- Water supply departments.
+- Waste management departments.
+- Pollution-control authorities.
+- Electricity distribution authorities.
+- Traffic authorities.
+- Other applicable public-service bodies.
+
+Verify actual departmental responsibilities before enabling live routing.
+
+Do not invent jurisdictional boundaries.
+
+Do not assume that every road or utility belongs to the same department.
+
+When jurisdiction is uncertain, place the complaint into a verification queue.
+
+Display routing explanations.
+
+Support district-level oversight and escalation to the Additional District Magistrate or another authorized senior official where applicable.
+
+Do not assume the ADM is responsible for every complaint.
+
+## 12. Government integration
+
+Create a modular government integration adapter.
+
+Support three operational modes.
+
+### Internal NagarFix management
+
+Complaints are registered and processed within NagarFix.
+
+### Manual official-channel submission
+
+Prepare a structured complaint report containing:
+
+- Subject.
+- Description.
+- Category.
+- Location.
+- NagarFix reference.
+- Relevant approved attachment information.
+- Suggested official grievance channel.
+
+Allow review, copying and export.
+
+Provide verified official reporting links where available.
+
+Explain that external submission must be completed separately.
+
+### Authorized automated integration
+
+Support future authorized government APIs or approved communication channels.
+
+Implement an adapter interface supporting:
+
+- Secure credentials.
+- Payload validation.
+- Idempotent delivery.
+- Delivery attempt records.
+- Failure handling.
+- Retry configuration.
+- External reference numbers.
+- Verified acknowledgements.
+- Audit history.
+
+Do not invent official APIs.
+
+Do not automatically contact real officials or submit real complaints without authorization.
+
+Do not report a complaint as forwarded merely because NagarFix generated a record.
+
+Until a verified external integration is configured, external forwarding must remain disabled.
+
+## 13. Complaint lifecycle
+
+Implement a validated state machine.
+
+Support states equivalent to:
+
+- Draft.
+- Submitted.
+- Under verification.
+- Needs clarification.
+- Verified.
+- Assigned.
+- Forwarding pending.
+- Forwarded.
+- Authority acknowledged.
+- Work in progress.
+- Resolution submitted.
+- Awaiting citizen confirmation.
+- Resolved.
+- Reopened.
+- Rejected.
+- Duplicate.
+- Archived.
+
+Maintain escalation separately where appropriate.
+
+Every state transition must validate:
+
+- Current state.
+- Requested state.
+- Actor role.
+- Actor jurisdiction.
+- Required reason.
+- Required evidence.
+- Expected record revision.
+
+Preserve a protected chronological event history.
+
+Do not allow users to directly manipulate complaint state.
+
+External forwarding and acknowledgement require verified delivery evidence.
+
+## 14. Citizen complaint tracking
+
+Implement a personal complaint dashboard.
+
+Display:
+
+- Active complaints.
+- Pending verification.
+- Clarification requests.
+- Assigned complaints.
+- Work in progress.
+- Resolution submitted.
+- Resolved complaints.
+- Reopened complaints.
+
+Each detail page should include:
+
+- Complaint reference.
+- Subject.
+- Description.
+- Category.
+- Location.
+- Attachment where permitted.
+- Responsible department.
+- Current status.
+- Latest update.
+- Chronological timeline.
+- Resolution evidence.
+- Available citizen actions.
+
+Only authorized users may access private complaint information.
+
+Do not expose private complaints through an unauthenticated reference-number lookup.
+
+## 15. Duplicate detection
+
+Before creating a new complaint, check for possible duplicates.
+
+Use:
+
+- Category.
+- Subcategory.
+- Geographic proximity.
+- Reporting time.
+- Normalized subject.
+- Description similarity.
+- Optional image similarity.
+
+Use bounded database queries.
+
+Present potential matches without exposing private information.
+
+Allow the user to:
+
+- Confirm an existing issue.
+- Continue reporting a separate problem.
+
+Do not automatically merge complaints solely on AI predictions.
+
+Permanent merge operations require authorized review.
+
+Preserve audit history.
+
+## 16. Urgency assessment
+
+Implement a transparent priority-assistance system.
+
+Consider:
+
+- Immediate public safety risks.
+- Essential service disruptions.
+- Verified severity.
+- Independently confirmed reports.
+- Time unresolved.
+- Authorized officer assessment.
+
+Do not assign final priority solely using popularity.
+
+AI may suggest urgency but must not make irreversible decisions.
+
+Immediate emergencies should display verified emergency-service guidance.
+
+Clearly explain that NagarFix is not an emergency dispatch service.
+
+Never encourage citizens to approach hazardous infrastructure to capture photographs.
+
+## 17. Escalation system
+
+Implement configurable escalation policies.
+
+Support:
+
+- Acknowledgement deadlines.
+- Verification deadlines.
+- Service targets.
+- Overdue complaints.
+- Escalation history.
+- Supervisory responsibility.
+- Deadline extensions with reasons.
+
+Proposed hierarchy:
+
+Citizen → Responsible department → Assigned officer → Department supervisor → Authorized district administration.
+
+Escalate to the ADM or DM only when verified jurisdiction and approved arrangements permit it.
+
+Do not invent legally guaranteed resolution deadlines.
+
+Use idempotent escalation evaluation.
+
+Support an authorized scheduler where available.
+
+If automatic scheduling is unavailable, implement an administrator-triggered escalation evaluation and disclose that automation is not active.
+
+Do not use permanent background loops inside serverless functions.
+
+## 18. Resolution verification
+
+Require appropriate evidence before closing complaints.
+
+Support:
+
+- Resolution description.
+- Work completion timestamp.
+- Responsible department.
+- Authorized officer.
+- Before photographs where available.
+- After photographs where appropriate.
+- Additional evidence references.
+
+Citizens should be able to:
+
+- Confirm a completed repair.
+- Indicate that an issue remains unresolved.
+- Provide additional information.
+- Request reopening.
+
+Preserve original complaint history after reopening.
+
+Distinguish officer-reported completion from citizen-confirmed resolution.
+
+## 19. Public issue explorer
+
+Implement a public civic issue directory.
+
+Support:
+
+- List view.
+- Map view.
+- Search.
+- Category filters.
+- Locality filters.
+- Ward filters.
+- Status filters.
+- Date filters.
+- Pagination.
+- Marker clustering.
+
+Public issue records must contain only appropriately moderated and redacted information.
+
+Never expose:
+
+- Citizen names.
+- Email addresses.
+- Phone numbers.
+- Residential locations.
+- Private officer notes.
+- Unredacted photographs.
+- Unauthorized precise coordinates.
+
+Use a separate privacy-safe public projection instead of exposing private complaint documents.
+
+## 20. Community confirmation
+
+Allow citizens to confirm that an existing infrastructure issue affects their locality.
+
+Implement:
+
+- Authenticated confirmation.
+- One confirmation per account per issue.
+- Duplicate prevention.
+- Rate limiting.
+- Confirmation removal.
+- Abuse safeguards.
+
+Do not require continuous location tracking.
+
+Do not expose the identities of confirming citizens publicly.
+
+Community confirmation should support prioritization but must not independently determine urgency or resolution.
+
+## 21. Citizen portal routes
+
+Implement functional routes equivalent to:
+
+- `/`
+- `/report`
+- `/report/:category`
+- `/categories`
+- `/categories/:slug`
+- `/explore`
+- `/track`
+- `/complaints/:id`
+- `/dashboard`
+- `/drafts`
+- `/notifications`
+- `/profile`
+- `/settings`
+- `/help`
+- `/about`
+- `/privacy`
+- `/terms`
+- `/login`
+
+Use protected routes where required.
+
+Every navigation link must lead to a genuine functioning interface.
+
+Implement an appropriate not-found page.
+
+## 22. Officer portal
+
+Create a complete operational workspace.
+
+Suggested routes:
+
+- `/officer`
+- `/officer/complaints`
+- `/officer/verification`
+- `/officer/complaints/:id`
+- `/officer/assignments`
+- `/officer/resolutions`
+- `/officer/analytics`
+- `/officer/notifications`
+
+Include:
+
+- Assigned work.
+- Pending verification.
+- Urgent complaints.
+- Overdue complaints.
+- Search and filters.
+- Sorting.
+- Pagination.
+- Assignment actions.
+- Clarification requests.
+- Progress updates.
+- Resolution evidence submission.
+- Reassignment requests.
+
+Every officer API operation must verify authorized jurisdiction.
+
+Do not rely solely on hidden frontend controls.
+
+## 23. District administration portal
+
+Implement:
+
+- District overview.
+- Complaint management.
+- Department management.
+- Officer management.
+- Jurisdiction configuration.
+- Routing-rule configuration.
+- Escalation management.
+- Resolution review.
+- Public-content moderation.
+- Civic analytics.
+- Audit history.
+- System settings.
+
+Provide meaningful dashboards using actual stored data or explicitly labelled synthetic data.
+
+Allow authorized administrators to:
+
+- Filter complaints.
+- Reassign work.
+- Review overdue issues.
+- Examine recurring infrastructure problems.
+- Configure approved service targets.
+- Export permitted aggregated reports.
+
+Protect all privileged operations.
+
+## 24. Authentication and authorization
+
+Use Firebase Authentication.
+
+Support Google sign-in and any additional configured appropriate providers.
+
+Do not depend on paid SMS authentication.
+
+Implement:
+
+- Authentication loading states.
+- Sign-in.
+- Sign-out.
+- Session expiration.
+- Account recovery guidance.
+- Protected routes.
+- Clear authentication errors.
+
+Validate Firebase identity tokens on the server.
+
+Use a protected staff registry containing:
+
+- User UID.
+- Role.
+- Active status.
+- Department.
+- Authorized jurisdictions.
+- Relevant permissions.
+
+Require explicit administrator provisioning.
+
+Do not hardcode administrator credentials.
+
+Do not implement live administrator role selection during registration.
+
+Prevent privilege escalation and unauthorized role changes.
+
+Implement last-administrator protection where appropriate.
+
+## 25. Actual persistent database
+
+Use genuine Cloud Firestore persistence.
+
+Suggested collections:
+
+- `users`
+- `staff`
+- `departments`
+- `jurisdictions`
+- `wards`
+- `categories`
+- `routingRules`
+- `complaints`
+- `complaintEvents`
+- `publicIssues`
+- `attachments`
+- `assignments`
+- `confirmations`
+- `resolutionEvidence`
+- `escalations`
+- `notifications`
+- `deliveryAttempts`
+- `auditLogs`
+- `rateLimits`
+- `idempotencyKeys`
+- `settings`
+
+Define a canonical data model.
+
+Use server-generated timestamps.
+
+Use appropriate Firestore indexes.
+
+Use bounded queries and cursor-based pagination.
+
+Avoid downloading complete city-wide datasets unnecessarily.
+
+Implement transactions or equivalent atomic operations for:
+
+- Complaint creation.
+- Idempotency.
+- Assignment changes.
+- Status transitions.
+- Concurrent updates.
+- Resolution and reopening.
+- External delivery state.
+- Relevant notifications.
+- Relevant audit records.
+
+Use optimistic revision checks where concurrent updates are possible.
+
+Never use process-local Maps, arrays or temporary files as the deployed production database.
+
+The application must survive serverless cold starts without losing complaint records.
+
+## 26. Persistent storage acceptance test
+
+This is a mandatory engineering requirement.
+
+Execute a test that:
+
+1. Creates an authenticated synthetic complaint.
+2. Stores it in an emulator or isolated test Firestore database.
+3. Retrieves it through an independent request.
+4. Terminates or reinitializes the server.
+5. Retrieves the original complaint again.
+6. Updates its status through an authorized operation.
+7. Reinitializes the server again.
+8. Verifies that the updated status survives.
+9. Verifies the associated timeline and audit history.
+10. Verifies that an unauthorized user cannot access the complaint.
+
+Firebase SDK initialization alone does not count as persistence verification.
+
+If actual cloud credentials are unavailable, implement the production repository and verify it against an emulator where possible.
+
+Report cloud persistence as NOT TESTED until independently verified.
+
+Do not silently substitute an in-memory implementation.
+
+## 27. Firestore security
+
+Implement deny-by-default Firestore security rules.
+
+Use server-mediated privileged operations.
+
+The Firebase Admin SDK bypasses Firestore client security rules. Therefore, every server operation must independently verify:
+
+- Identity.
+- Role.
+- Ownership.
+- Department.
+- Jurisdiction.
+- Record visibility.
+- Requested action.
+
+Prevent:
+
+- Cross-user complaint access.
+- Cross-jurisdiction access.
+- Unauthorized status changes.
+- Public access to private records.
+- Unauthorized staff modifications.
+- Audit-log manipulation.
+- Direct modification of public statistics.
+
+Include complete Firestore rules and index definitions.
+
+Test allowed and forbidden access.
+
+## 28. Backend API architecture
+
+Implement validated APIs covering:
+
+### Public
+
+- Health and readiness.
+- Categories.
+- Public issues.
+- Public statistics.
+- Search.
+- Public service information.
+
+### Citizen
+
+- Complaint creation.
+- Complaint listing.
+- Complaint details.
+- Duplicate suggestions.
+- Clarification responses.
+- Community confirmations.
+- Resolution confirmation.
+- Complaint reopening.
+- Attachment management.
+- Notifications.
+- Profile settings.
+
+### Officer
+
+- Departmental complaint queues.
+- Verification.
+- Assignments.
+- Clarification requests.
+- Status transitions.
+- Progress updates.
+- Resolution evidence.
+
+### District administration
+
+- Department management.
+- Staff management.
+- Jurisdiction rules.
+- Routing rules.
+- Escalation evaluation.
+- Complaint reassignment.
+- Moderation.
+- Analytics.
+- Audit records.
+- Configuration.
+
+### Government integration
+
+- Authorized outbound delivery.
+- Delivery history.
+- External acknowledgement verification.
+- Retry handling.
+
+Use consistent JSON response contracts.
+
+Successful response:
+
+```json
+{
+  "ok": true,
+  "data": {},
+  "requestId": "unique-request-id"
+}
+```
+
+Error response:
+
+```json
+{
+  "ok": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Actionable error message"
+  },
+  "requestId": "unique-request-id"
+}
+```
+
+Return appropriate HTTP status codes.
+
+Do not expose raw stack traces, secrets or internal database errors.
+
+## 29. Notifications
+
+Implement persistent in-app notifications for:
+
+- Complaint registration.
+- Clarification requests.
+- Assignment.
+- Status changes.
+- Verified authority acknowledgements.
+- Resolution evidence.
+- Reopening.
+- Escalation.
+
+Include:
+
+- Read/unread state.
+- Relevant deep links.
+- Timestamps.
+- Duplicate prevention.
+- Notification preferences.
+
+Optional email, SMS or push notifications require configured providers and appropriate consent.
+
+Do not fabricate external message delivery.
+
+In-app notifications must remain functional without paid messaging services.
+
+## 30. Public accountability dashboard
+
+Display calculated statistics including:
+
+- Total reported issues.
+- Active complaints.
+- Pending verification.
+- Authority-acknowledged complaints.
+- Work in progress.
+- Officer-reported resolutions.
+- Citizen-confirmed resolutions.
+- Reopened complaints.
+- Overdue cases.
+- Category distribution.
+- Departmental summaries.
+- Median resolution time.
+- Generalized geographic clusters.
+
+Document metric definitions.
+
+Use appropriate denominators.
+
+Prevent misleading departmental comparisons.
+
+Suppress small-group statistics when they could expose individual information.
+
+Never fabricate genuine Jabalpur statistics.
+
+Use clearly labelled fictional demonstration values when no real data exists.
+
+## 31. Optional Gemini integration
+
+Gemini may provide:
+
+- Issue classification suggestions.
+- Complaint summarization.
+- Missing-information suggestions.
+- Potential duplicate suggestions.
+- Consent-based translation.
+- Officer review assistance.
+- Optional photo-based category suggestions.
+
+All suggestions require appropriate user or officer review.
+
+Gemini must never independently:
+
+- Close complaints.
+- Invent official responses.
+- Grant staff privileges.
+- Determine legal responsibility.
+- Dispatch emergency services.
+- Publish private information.
+- Make irreversible administrative decisions.
+
+Do not transmit personal information, exact locations or unredacted photographs to an external AI provider without appropriate consent and an authorized data-handling arrangement.
+
+Keep API keys server-side.
+
+The entire core application must work without Gemini credentials.
+
+## 32. Hindi and English
+
+Implement complete bilingual support.
+
+Translate:
+
+- Navigation.
+- Categories.
+- Report forms.
+- Status labels.
+- Error messages.
+- Dashboard controls.
+- Notifications.
+- Help content.
+- Privacy explanations.
+- Accessibility labels.
+
+Use centralized translation resources.
+
+Use appropriate Devanagari typography.
+
+Persist language preference.
+
+Language switching must preserve current route, form state and unfinished drafts.
+
+Do not automatically translate citizen-authored text without consent.
+
+## 33. Offline drafts and PWA
+
+Implement progressive web application support.
+
+Include:
+
+- Application manifest.
+- Original application icons.
+- Installable experience where supported.
+- Cached public application shell.
+- Offline indicators.
+- IndexedDB draft persistence.
+- Draft recovery.
+- Safe retry behavior.
+
+Distinguish:
+
+- Saved locally.
+- Ready to submit.
+- Submitting.
+- Submitted.
+- Submission failed.
+
+Never indicate that an offline report has reached the server.
+
+Require user confirmation before transmitting previously saved sensitive information.
+
+Allow users to delete drafts.
+
+Do not cache private authenticated API responses in shared service-worker caches.
+
+Do not retain private information indefinitely on shared devices.
+
+## 34. Initial visual identity
+
+Creative direction:
+
+**CIVIC DAWN — Modern Digital India**
+
+Create an interface that feels like a premium contemporary consumer application.
+
+Use this palette:
+
+- Deep Navy: #14283F
+- Civic Teal: #087F8C
+- Modern Saffron: #F4A340
+- Cloud White: #F8FAFC
+- Soft Aqua: #E5F3F4
+- Slate: #475569
+
+Create accessible tonal variants.
+
+Use teal for primary interactions.
+
+Use saffron selectively.
+
+Create an original NagarFix geometric logo inspired by civic infrastructure, location and positive change.
+
+Do not imitate official government insignia.
+
+Prefer modern typography, refined spacing, consistent iconography and subtle elevation.
+
+Avoid traditional government portal styling.
+
+Avoid generic repetitive card layouts.
+
+The initial design should already be polished and professional.
+
+A subsequent P2 specification will further refine the visual system.
+
+## 35. Homepage
+
+Create a flagship homepage containing:
+
+- Original branding.
+- Location context.
+- Hindi/English switcher.
+- Prominent reporting action.
+- Complaint tracking action.
+- Dedicated category grid.
+- Moderated recent civic issues.
+- Optional lightweight map preview.
+- Transparent city statistics.
+- Explanation of the reporting process.
+- Public accountability information.
+- Relevant verified official grievance links.
+- Independent-platform disclosure.
+- Privacy and help links.
+
+Primary headline:
+
+**Your City. Your Voice. Your Future.**
+
+Primary CTA:
+
+**Report an issue**
+
+Secondary CTA:
+
+**Track a complaint**
+
+Citizens should be able to reach the reporting workflow immediately.
+
+Do not place several promotional sections between the user and essential services.
+
+## 36. Navigation
+
+Desktop navigation:
+
+- Home.
+- Report.
+- Explore.
+- Track.
+- Civic dashboard.
+- Help.
+- Language.
+- Account.
+
+Mobile navigation:
+
+- Home.
+- Explore.
+- Report.
+- Track.
+- Profile.
+
+Use a native application-like mobile bottom navigation experience.
+
+Include clear active states.
+
+Preserve browser history.
+
+Ensure keyboard navigation.
+
+Do not allow fixed navigation to obscure important controls.
+
+Support mobile safe-area spacing.
+
+## 37. UI/UX engineering
+
+The interface must remain responsive and visually refined.
+
+Implement:
+
+- Immediate button feedback.
+- Smooth tab transitions.
+- Lightweight route transitions.
+- Animated status indicators where appropriate.
+- Skeleton loading states.
+- Responsive bottom sheets.
+- Accessible dialogs.
+- Clear validation.
+- Error recovery.
+- Safe optimistic updates for reversible actions.
+- Meaningful empty states.
+
+Use CSS transforms and opacity for most animations.
+
+Use Motion selectively.
+
+Do not create unnecessary continuous animation loops.
+
+Do not artificially cap animations at 60 FPS.
+
+Respect reduced-motion preferences.
+
+Do not introduce decorative Three.js, unnecessary WebGL, heavy video backgrounds or resource-intensive effects.
+
+Interactive mapping may use WebGL where appropriate, but must have accessible alternatives.
+
+## 38. Performance requirements
+
+Engineering targets:
+
+- Lighthouse mobile performance: 95+.
+- LCP: ideally 1.8 seconds or better.
+- INP: ideally 100 milliseconds or better.
+- CLS: ideally 0.05 or better.
+- Initial compressed JavaScript: ideally below 150 KB on representative non-map entry routes.
+- Smooth 60 FPS interactions on suitable ordinary devices.
+- Higher refresh-rate support where practical.
+- Immediate visible interaction feedback.
+
+These are optimization targets rather than universal guarantees.
+
+Implement:
+
+- Route-level code splitting.
+- Lazy-loaded maps.
+- Lazy-loaded analytics.
+- Selective Firebase imports.
+- Efficient image compression.
+- Optimized fonts.
+- Reserved image dimensions.
+- Bounded database queries.
+- Public-content caching.
+- Efficient list rendering.
+- Debounced noncritical search.
+- Minimal unnecessary re-rendering.
+
+Ensure ordinary reporting works even if the map library and AI services are unavailable.
+
+Target inexpensive Android phones and slow mobile networks.
+
+## 39. Accessibility
+
+Target WCAG 2.2 AA.
+
+Implement:
+
+- Semantic HTML.
+- Accessible landmarks.
+- Logical headings.
+- Keyboard interaction.
+- Visible focus indicators.
+- Accessible form controls.
+- Clear validation errors.
+- Screen-reader announcements.
+- Appropriate contrast.
+- Reduced-motion support.
+- Accessible dialogs.
+- Meaningful image alternatives.
+- Accessible map and chart alternatives.
+- Primary mobile touch targets of at least 44 × 44 pixels.
+
+Support widths including:
+
+320, 360, 390, 768, 1024, 1440 and 2560 pixels.
+
+Avoid horizontal overflow.
+
+Verify larger text sizes and browser zoom.
+
+Do not communicate status solely through color.
+
+## 40. Security hardening
+
+Address:
+
+- Broken access control.
+- Authentication bypass.
+- IDOR.
+- Cross-site scripting.
+- Injection.
+- CSRF where applicable.
+- Unsafe redirects.
+- Malicious uploads.
+- Excessive request sizes.
+- Request flooding.
+- Privilege escalation.
+- Concurrent modification.
+- Duplicate submissions.
+- Personal-data leakage.
+- Precise-location leakage.
+- Secret exposure.
+
+Implement shared or persistent rate limiting suitable for multiple serverless instances.
+
+Use appropriate security headers.
+
+Validate all server-side input.
+
+Sanitize error responses.
+
+Avoid logging personal information or credentials.
+
+Do not collect unnecessary sensitive information.
+
+Do not require Aadhaar or other identity-document details.
+
+Provide appropriate consent, retention and deletion mechanisms.
+
+## 41. Public demonstration and authorized live mode
+
+Implement explicitly separated modes.
+
+### Development mode
+
+Use isolated synthetic fixtures and/or emulators.
+
+### Public demonstration mode
+
+Provide a complete demonstrable workflow using fictional records.
+
+Allow evaluators to experience:
+
+- Citizen complaint registration.
+- Routing.
+- Officer verification.
+- Assignment.
+- Progress updates.
+- Resolution.
+- Citizen confirmation.
+- District oversight.
+
+Use isolated browser sessions or isolated demonstration accounts.
+
+Prevent one visitor from modifying another visitor's demonstration records.
+
+Clearly label simulated complaints, authorities, acknowledgements and statistics.
+
+Do not invite visitors to submit real personal details, private photographs or exact residential locations in demonstration mode.
+
+### Authorized live mode
+
+Use genuine durable infrastructure and verified authentication.
+
+Require approved privacy, moderation, retention, staff provisioning and official integration configurations.
+
+Live personal-data collection must remain disabled until these requirements are satisfied.
+
+External government forwarding must remain disabled until authorized.
+
+Do not mix synthetic records with operational data.
+
+Implement both architectures without silently substituting one for the other.
+
+## 42. Environment configuration
+
+Create `.env.example` documenting:
+
+- Application origin.
+- Operational mode.
+- Firebase public client configuration.
+- Server-only Firebase Admin configuration.
+- Firestore database identifier.
+- Object-storage configuration.
+- Map-provider configuration.
+- Optional Gemini configuration.
+- Administrator provisioning configuration.
+- Rate-limiting configuration.
+- Bot-protection configuration.
+- External integration configuration.
+- Live submission feature flags.
+- External forwarding feature flags.
+
+Validate environment variables at runtime.
+
+Keep real credentials in secret-management facilities.
+
+Never commit private keys or service-account secrets.
+
+Do not automatically activate billing.
+
+Health endpoints must accurately distinguish:
+
+- Application availability.
+- Configuration availability.
+- Actual persistence readiness.
+- Authentication readiness.
+- Enabled integrations.
+- Disabled functionality.
+
+Do not report configured Firebase credentials as proof of working database persistence.
+
+## 43. Repository structure
+
+Use a maintainable feature-oriented architecture.
+
+Suggested structure:
+
+```text
+NagarFix/
+  src/
+    components/
+    features/
+    pages/
+    layouts/
+    context/
+    hooks/
+    i18n/
+    schemas/
+    types/
+    lib/
+    styles/
+  server/
+    auth/
+    repositories/
+    services/
+    routing/
+    integrations/
+    security/
+  api/
+  public/
+    brand/
+    icons/
+  tests/
+    unit/
+    integration/
+    e2e/
+  docs/
+    ARCHITECTURE.md
+    REQUIREMENTS.md
+    DATA_MODEL.md
+    GOVERNMENT_INTEGRATION.md
+    SECURITY.md
+    DESIGN_SYSTEM.md
+    DEPLOYMENT.md
+    PROGRESS.md
+    VERIFICATION_REPORT.md
+  .github/
+    workflows/
+  firestore.rules
+  firestore.indexes.json
+  .env.example
+  .gitignore
+  package.json
+  dependency-lockfile
+  README.md
+  vercel.json
+```
+
+Adapt appropriately to the actual framework.
+
+Avoid giant monolithic components.
+
+Avoid duplicated business logic.
+
+Keep reusable validation and authorization logic centralized.
+
+## 44. Build system and CI
+
+Provide reproducible commands for:
+
+- Dependency installation.
+- Development.
+- Type checking.
+- Linting.
+- Unit testing.
+- Integration testing.
+- Browser testing.
+- Production build.
+- Production preview.
+
+Use the correct package manager consistently.
+
+Do not configure npm-based CI installation when only a Bun or pnpm lockfile exists.
+
+Create a GitHub Actions verification workflow.
+
+CI must execute meaningful checks rather than simply build the frontend.
+
+Do not weaken tests or suppress errors to obtain passing results.
+
+## 45. Automated testing
+
+Implement meaningful tests covering:
+
+- Complaint validation.
+- Location validation.
+- Category configuration.
+- Routing decisions.
+- Uncertain jurisdiction handling.
+- Complaint state transitions.
+- Assignment authorization.
+- Persistent storage.
+- Concurrent updates.
+- Idempotency.
+- Duplicate detection.
+- Public data redaction.
+- Cross-user isolation.
+- Cross-jurisdiction isolation.
+- Notifications.
+- Escalation.
+- Resolution evidence.
+- Citizen confirmation.
+- Complaint reopening.
+- Government delivery state.
+- Feature flags.
+- Disabled live collection.
+- API error handling.
+
+Test both successful and forbidden operations.
+
+Use isolated environments for destructive tests.
+
+Never run destructive automated tests against live citizen records.
+
+## 46. End-to-end acceptance workflow
+
+Execute the complete fictional complaint lifecycle:
+
+1. Citizen creates a road infrastructure complaint.
+2. Complaint persists successfully.
+3. Routing engine suggests the responsible configured department.
+4. Authorized officer reviews the complaint.
+5. Officer verifies the category and jurisdiction.
+6. Officer assigns the complaint.
+7. Officer records work progress.
+8. Officer submits resolution evidence.
+9. Citizen receives a notification.
+10. Citizen views the updated timeline.
+11. Citizen confirms resolution or requests reopening.
+12. District dashboard reflects the correct state.
+13. Audit history records relevant operations.
+14. Unauthorized users remain unable to access protected information.
+
+Also test:
+
+- Authentication.
+- Manual location selection.
+- GPS denial.
+- Map selection.
+- Optional photographs.
+- Offline draft recovery.
+- Network interruption.
+- Safe retries.
+- Language switching.
+- Mobile layouts.
+- Direct navigation.
+- Browser refresh.
+- Invalid routes.
+- Unauthorized administrative access.
+
+If an authorized government integration is unavailable, test the adapter contract against an isolated simulated service.
+
+Clearly distinguish simulated delivery from actual authority acknowledgement.
+
+## 47. Vercel deployment preparation
+
+Verify:
+
+- Correct framework preset.
+- Compatible Node.js runtime.
+- Correct package-manager configuration.
+- Correct build command.
+- Correct output directory.
+- Correct API routing.
+- Serverless dependency resolution.
+- Relative API URLs.
+- Static asset paths.
+- Nested route navigation.
+- Production environment validation.
+- Firebase initialization.
+- Firestore connectivity where configured.
+- Secret separation.
+- No dependency on temporary server storage.
+
+Document Firebase Authorized Domains configuration for the actual hostname once assigned.
+
+Public visitors must not require Vercel developer authentication.
+
+Administrative access must remain protected.
+
+Do not automatically purchase hosting or activate paid services.
+
+Provide exact deployment instructions based on the actual architecture.
+
+If the deployment environment cannot be accessed from AI Studio, complete all source-level preparation and local production verification.
+
+Do not claim a public deployment succeeded unless it actually occurred.
+
+## 48. Mandatory final verification cycle
+
+After implementation:
+
+1. Audit every requirement.
+2. Inspect the actual source code.
+3. Install dependencies reproducibly.
+4. Execute type checking.
+5. Execute linting.
+6. Execute unit tests.
+7. Execute integration tests.
+8. Build the production application.
+9. Start the production-compatible application.
+10. Test public routes.
+11. Test complete citizen workflows.
+12. Test officer workflows.
+13. Test administrator workflows.
+14. Verify database persistence.
+15. Verify authorization boundaries.
+16. Inspect browser console and network errors.
+17. Inspect representative responsive layouts.
+18. Identify genuine defects.
+19. Correct defects.
+20. Rebuild.
+21. Retest.
+22. Execute complete regression tests.
+23. Update documentation.
+
+Do not stop after scaffolding.
+
+Do not stop after creating the homepage.
+
+Do not leave nonfunctional buttons or disconnected workflows.
+
+Do not invent test results.
+
+## 49. Final implementation report
+
+Produce a detailed report containing:
+
+- Actual architecture.
+- Implemented features.
+- Public routes.
+- Protected routes.
+- Database collections.
+- Backend API endpoints.
+- Authentication implementation.
+- Authorization model.
+- Actual persistence verification.
+- Government integration capabilities.
+- Public demonstration functionality.
+- Actual dependency versions.
+- Actual build results.
+- Actual test counts.
+- Defects discovered.
+- Defects corrected.
+- Known limitations.
+- Missing external credentials.
+- Remaining authorization requirements.
+- Deployment instructions.
+
+Provide separate verdicts using PASS, PARTIAL, FAIL or NOT TESTED for:
+
+- Functional implementation.
+- Persistent database.
+- Authentication.
+- Authorization.
+- Complaint lifecycle.
+- Officer portal.
+- District administration portal.
+- Government integration.
+- Accessibility.
+- Responsiveness.
+- Performance.
+- Production build.
+- Vercel compatibility.
+- Public demonstration readiness.
+- Authorized live operation readiness.
+
+Never classify unavailable external integrations as completed or verified.
+
+## 50. Final directive
+
+Build NagarFix as a complete, genuinely functional civic technology platform.
+
+Make it secure, persistent, maintainable, responsive, accessible and Vercel-compatible.
+
+Implement the entire citizen reporting experience.
+
+Implement the entire officer management experience.
+
+Implement district-level oversight.
+
+Implement meaningful accountability and resolution tracking.
+
+Create a modern Indian digital-service experience.
+
+Preserve smooth interactions without excessive resource consumption.
+
+Do not reduce the application to a superficial prototype.
+
+Do not compromise quality to save source-code length.
+
+Do not fabricate government partnerships, official acknowledgements, database verification or successful tests.
+
+Implement, integrate, build, test, debug, rebuild and retest.
+
+Begin complete development now.

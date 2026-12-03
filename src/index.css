@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Civic Dawn Palette */
+    --color-navy: #14283F;
+    --color-teal: #087F8C;
+    --color-teal-hover: #066974;
+    --color-saffron: #F4A340;
+    --color-cloud: #F8FAFC;
+    --color-aqua: #E5F3F4;
+    --color-slate: #475569;
+
+    /* Centralized NagarFix v1.2 Motion Tokens */
+    --nf-dur-press: 90ms;
+    --nf-dur-hover: 150ms;
+    --nf-dur-focus: 140ms;
+    --nf-dur-toggle: 180ms;
+    --nf-dur-category: 200ms;
+    --nf-dur-nav: 210ms;
+    --nf-dur-dropdown: 180ms;
+    --nf-dur-dialog: 220ms;
+    --nf-dur-sheet: 270ms;
+    --nf-dur-page: 190ms;
+    --nf-dur-enter: 260ms;
+
+    /* Asymmetric Physical Easing Curves */
+    --nf-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --nf-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --nf-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --nf-ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.02);
+
+    --nf-press-scale: 0.98;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Manrope', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Compositor-only tactile control system (transform + opacity + color) */
+.nf-tactile {
+  transition:
+    transform var(--nf-dur-press) var(--nf-ease-standard),
+    background-color var(--nf-dur-hover) var(--nf-ease-standard),
+    border-color var(--nf-dur-hover) var(--nf-ease-standard),
+    color var(--nf-dur-hover) var(--nf-ease-standard),
+    opacity var(--nf-dur-hover) var(--nf-ease-standard);
+}
+
+.nf-tactile:active:not(:disabled) {
+  transform: scale(var(--nf-press-scale));
+}
+
+.nf-tactile-subtle {
+  transition:
+    transform var(--nf-dur-press) var(--nf-ease-standard),
+    background-color var(--nf-dur-hover) var(--nf-ease-standard),
+    border-color var(--nf-dur-hover) var(--nf-ease-standard),
+    color var(--nf-dur-hover) var(--nf-ease-standard);
+}
+
+.nf-tactile-subtle:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+@media (hover: hover) {
+  .nf-card-lift {
+    transition:
+      transform var(--nf-dur-category) var(--nf-ease-enter),
+      border-color var(--nf-dur-hover) var(--nf-ease-standard),
+      background-color var(--nf-dur-hover) var(--nf-ease-standard);
+  }
+  .nf-card-lift:hover {
+    transform: translateY(-1px);
+  }
+  .nf-card-lift:active {
+    transform: scale(0.99);
+    transition-duration: var(--nf-dur-press);
+  }
+}
+
+/* Input focus smoothness */
+.nf-input {
+  transition:
+    border-color var(--nf-dur-focus) var(--nf-ease-standard),
+    box-shadow var(--nf-dur-focus) var(--nf-ease-standard),
+    background-color var(--nf-dur-focus) var(--nf-ease-standard);
+}
+
+/* Compositor-only entrances */
+@keyframes nf-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nf-route-settle {
+  from {
+    opacity: 0.72;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nf-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nf-enter {
+  animation: nf-fade-up var(--nf-dur-enter) var(--nf-ease-enter) both;
+}
+
+.nf-route-enter {
+  animation: nf-route-settle var(--nf-dur-page) var(--nf-ease-enter) both;
+}
+
+.nf-status-enter {
+  animation: nf-toast-in var(--nf-dur-toggle) var(--nf-ease-enter) both;
+}
+
+/* Sliding transform progress bar & indicator utilities */
+.nf-progress-bar {
+  transform-origin: left center;
+  transition: transform var(--nf-dur-nav) var(--nf-ease-enter);
+}
+
+/* View Transition API styling (kept fast & non-blocking) */
+::view-transition-old(root) {
+  animation: 110ms var(--nf-ease-exit) both nf-vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 170ms var(--nf-ease-enter) both nf-vt-fade-in;
+}
+
+@keyframes nf-vt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes nf-vt-fade-in {
+  from { opacity: 0; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Pause nonessential CSS animations when page is backgrounded */
+html[data-page-hidden="true"] .nf-enter,
+html[data-page-hidden="true"] .nf-status-enter,
+html[data-page-hidden="true"] .nf-route-enter {
+  animation-play-state: paused !important;
+}
+
+/* Resource-constrained device adaptation: keep snappy feedback, drop heavy decorative blur */
+html[data-motion="balanced"] {
+  --nf-dur-enter: 180ms;
+  --nf-dur-sheet: 220ms;
+}
+
+html[data-motion="balanced"] .nf-backdrop-blur {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

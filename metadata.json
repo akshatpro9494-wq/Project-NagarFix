@@ -1,0 +1,6 @@
+{
+  "name": "NagarFix — Civic Infrastructure Platform",
+  "description": "Independent civic infrastructure reporting, departmental routing, and transparent resolution tracking for Jabalpur, Madhya Pradesh.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

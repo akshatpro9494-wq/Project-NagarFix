@@ -1,0 +1,268 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private citizen user profile and notification preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi"] },
+        "city": { "type": "string", "maxLength": 80 },
+        "ward": { "type": "string", "maxLength": 80 },
+        "inAppNotifications": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "preferredLanguage", "inAppNotifications", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Protected staff registry for municipal officers, supervisors, and district administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["officer", "supervisor", "district_admin"] },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jurisdictions": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "departmentId", "jurisdictions", "active", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Private civic infrastructure complaint record with validated lifecycle state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "citizenUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categorySlug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft", "submitted", "under_verification", "needs_clarification",
+            "verified", "assigned", "forwarding_pending", "forwarded",
+            "authority_acknowledged", "work_in_progress", "resolution_submitted",
+            "awaiting_citizen_confirmation", "resolved", "reopened",
+            "rejected", "duplicate", "archived"
+          ]
+        },
+        "urgency": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "immediateHazard": { "type": "boolean" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ward": { "type": "string", "maxLength": 80 },
+        "road": { "type": "string", "maxLength": 160 },
+        "landmark": { "type": "string", "maxLength": 160 },
+        "locationInstructions": { "type": "string", "maxLength": 400 },
+        "locationMethod": { "type": "string", "enum": ["manual", "gps", "map"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "suggestedDepartmentId": { "type": "string", "maxLength": 64 },
+        "assignedDepartmentId": { "type": "string", "maxLength": 64 },
+        "assignedOfficerUid": { "type": "string", "maxLength": 128 },
+        "routingExplanation": { "type": "string", "maxLength": 400 },
+        "integrationMode": { "type": "string", "enum": ["internal", "manual_export", "authorized_api"] },
+        "externalReferenceId": { "type": "string", "maxLength": 64 },
+        "resolutionSummary": { "type": "string", "maxLength": 1000 },
+        "hasAttachment": { "type": "boolean" },
+        "revision": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "referenceCode", "citizenUid", "categorySlug", "subject",
+        "description", "status", "urgency", "immediateHazard", "city",
+        "locality", "locationMethod", "suggestedDepartmentId",
+        "assignedDepartmentId", "integrationMode", "revision", "createdAt", "updatedAt"
+      ]
+    },
+    "ComplaintEvent": {
+      "title": "ComplaintEvent",
+      "description": "Immutable chronological lifecycle event belonging to a complaint.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "complaintId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["citizen", "officer", "supervisor", "district_admin", "system"] },
+        "fromStatus": { "type": "string", "maxLength": 40 },
+        "toStatus": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "complaintId", "actorUid", "actorRole", "fromStatus", "toStatus", "note", "createdAt"]
+    },
+    "PublicIssue": {
+      "title": "PublicIssue",
+      "description": "Privacy-safe, redacted public projection of civic issues without citizen PII or precise private coordinates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "citizenUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categorySlug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "subject": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ward": { "type": "string", "maxLength": 80 },
+        "generalizedLat": { "type": "number" },
+        "generalizedLng": { "type": "number" },
+        "status": { "type": "string", "maxLength": 40 },
+        "urgency": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "confirmationCount": { "type": "integer" },
+        "moderationState": { "type": "string", "enum": ["approved", "pending", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "referenceCode", "citizenUid", "categorySlug", "subject",
+        "locality", "status", "urgency", "departmentId", "confirmationCount",
+        "moderationState", "createdAt", "updatedAt"
+      ]
+    },
+    "Confirmation": {
+      "title": "Confirmation",
+      "description": "Authenticated community confirmation of a public civic issue (one per account per issue).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "issueId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "issueId", "userId", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification record for complaint status updates and clarifications.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "complaintId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "enum": ["registered", "clarification", "assigned", "status_change", "acknowledged", "resolution", "reopened", "escalation"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "deepLink": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientUid", "complaintId", "type", "title", "body", "read", "deepLink", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only administrative and officer audit record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["citizen", "officer", "supervisor", "district_admin", "system"] },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorRole", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Configured civic department and jurisdiction metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameHi": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "jurisdiction": { "type": "string", "maxLength": 120 },
+        "slaVerificationHours": { "type": "integer" },
+        "slaResolutionHours": { "type": "integer" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "nameEn", "nameHi", "jurisdiction", "slaVerificationHours", "slaResolutionHours", "active"]
+    },
+    "RoutingRule": {
+      "title": "RoutingRule",
+      "description": "District administration configurable routing rule.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categorySlug": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "wardPattern": { "type": "string", "maxLength": 80 },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "priority": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "categorySlug", "departmentId", "priority", "active", "updatedAt"]
+    },
+    "IdempotencyKey": {
+      "title": "IdempotencyKey",
+      "description": "Prevents duplicate complaint submissions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "complaintId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "complaintId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private citizen user profile keyed by Firebase UID."
+    },
+    "/staff/{userId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Protected staff registry keyed by Firebase UID."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Private civic infrastructure complaints."
+    },
+    "/complaints/{complaintId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/ComplaintEvent" },
+      "description": "Append-only chronological complaint timeline events."
+    },
+    "/publicIssues/{issueId}": {
+      "schema": { "$ref": "#/entities/PublicIssue" },
+      "description": "Privacy-safe public civic issue projection."
+    },
+    "/confirmations/{confirmationId}": {
+      "schema": { "$ref": "#/entities/Confirmation" },
+      "description": "Community issue confirmations keyed as issueId_userId."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications keyed by recipientUid."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only operational audit logs."
+    },
+    "/departments/{deptId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Configured civic departments."
+    },
+    "/routingRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/RoutingRule" },
+      "description": "Departmental routing rules."
+    },
+    "/idempotencyKeys/{keyId}": {
+      "schema": { "$ref": "#/entities/IdempotencyKey" },
+      "description": "Idempotency keys for duplicate submission prevention."
+    }
+  }
+}
